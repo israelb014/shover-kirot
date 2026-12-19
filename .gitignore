@@ -2,7 +2,7 @@ node_modules
 dist
 release
 public/gen
-shots
+/shots
 android/app/build
 android/build
 android/.gradle

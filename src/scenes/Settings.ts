@@ -97,7 +97,7 @@ export class SettingsScene extends Phaser.Scene {
     const qs: [Quality, string][] = [['auto', 'אוטומטי'], ['high', 'גבוהה'], ['medium', 'בינונית'], ['low', 'נמוכה']];
     const segs: Button[] = [];
     qs.forEach(([q, label], i) => {
-      const b = new Button(this, 100 - i * 172, 91, { label, w: 166, h: 76, font: 24, tint: 0xd8d0c4, color: TEXT, stroke: '#fff6e8', onClick: () => { settings.quality = q; applyQuality(); paint(); } });
+      const b = new Button(this, 100 - i * 172, 91, { label, w: 168, h: 84, font: 28, tint: 0xd8d0c4, color: TEXT, stroke: '#fff6e8', onClick: () => { settings.quality = q; applyQuality(); paint(); } });
       c.add(b);
       segs.push(b);
       items.push(b);

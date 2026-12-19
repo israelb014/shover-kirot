@@ -17,8 +17,8 @@
     "dev": "npm run assets && vite",
     "build": "npm run assets && tsc --noEmit && vite build",
     "preview": "vite preview --port 4352",
-    "test": "vitest run && node --test tests/build.test.mjs",
-    "test:unit": "vitest run",
+    "test": "vitest run tests/unit.test.ts && node --test tests/build.test.mjs",
+    "test:unit": "vitest run tests/unit.test.ts",
     "electron:dev": "electron .",
     "dist:win": "electron-builder --win --publish never",
     "dist:linux": "electron-builder --linux --publish never"

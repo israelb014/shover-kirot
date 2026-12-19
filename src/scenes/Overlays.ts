@@ -121,11 +121,11 @@ export class CompleteScene extends Phaser.Scene {
     const last = d.level >= TOTAL_LEVELS - 1;
     const next = new Button(this, 205, 210, { label: last ? 'סיום' : 'המשך', size: 'large', w: 330, h: 108, font: 48, arrow: true, glow: 0xffc24a,
       onClick: () => leave(this, last ? 'WorldSelect' : 'Game', last ? undefined : { level: d.level + 1 }) });
-    const menu = new Button(this, -70, 210, { label: 'תפריט', w: 170, h: 108, font: 26, tint: 0xfff1dc, onClick: () => leave(this, 'Menu') });
-    const again = new Button(this, -270, 210, { label: 'התחל מחדש', w: 200, h: 108, font: 24, tint: 0xfff1dc, onClick: () => leave(this, 'Game', { level: d.level }) });
+    const menu = new Button(this, -60, 210, { label: 'תפריט', w: 180, h: 112, font: 26, tint: 0xfff1dc, onClick: () => leave(this, 'Menu') });
+    const again = new Button(this, -275, 210, { label: 'התחל מחדש', w: 226, h: 112, font: 24, tint: 0xfff1dc, onClick: () => leave(this, 'Game', { level: d.level }) });
     // icons above the labels, like the mockup
     for (const [b, ic] of [[menu, 'icon_home'], [again, 'icon_retry']] as [Button, string][]) {
-      b.label.y = 16; b.label.setFontSize(23);
+      b.label.y = 18; b.label.setFontSize(25);
       const im = this.add.image(0, -20, ATLAS, ic).setScale(38 / 110).setTint(0x4a3a28);
       b.add(im);
     }

@@ -24,3 +24,31 @@ Round 1 → `docs/polish/before/`, final round → `docs/polish/after/`.
 | 15 | Complete | Time bonus far larger than the level score | 20 points per second under par |
 | 16 | Game over | Last button touches the bottom frame | taller card, tighter spacing |
 | 17 | Settings | Quality segments squashed; big empty area at the bottom of the panel | bigger segments, shorter panel |
+
+## Round 2
+
+| # | Screen | Gap vs. mockup | Fix |
+|---|---|---|---|
+| 18 | Complete / Game over | HUD bar was still faded in under the card | `hidePlayfield()` hides HUD, timers, balls, paddle and capsules before the overlay opens |
+| 19 | Settings | Segment labels used the same font size as the row titles and clipped | smaller segment font, toggle labels "פעיל / כבוי" |
+
+## Round 3
+
+| # | Screen | Gap vs. mockup | Fix |
+|---|---|---|---|
+| 20 | Settings | Quality segments still small and low-contrast | taller segments, larger labels |
+| 21 | Complete | "התחל מחדש" label crowded under its icon | wider and taller small buttons, larger label |
+
+## Gaps that remain (and why)
+
+| Gap | Why it stays |
+|---|---|
+| Each mockup shows a different paddle per world | the asset pack has one paddle (plus laser/wide/sticky variants); drawing new ones in code is not allowed |
+| HUD bar in the mockups is cream (desert) or ice (snow) | the HUD art is grey stone; tint can only darken it, not turn grey into cream/ice |
+| Level nodes in the mockups are round medallions | there is no round medallion asset; nodes use button_small |
+| No globe icon on "בחירת עולם" | the pack has no globe icon; the star icon is used |
+| Settings panel is slightly soft | the panel is button_small stretched by nine-slice; there is no panel asset |
+| Star art keeps a faint pink halo | it is baked into the star image; the defringe pass removes most of it |
+| Military explosive brick has no "נפיצה" label in the mockup style | the brick art has no label; added text would be an imitation of art |
+| Coins, shop and achievements in some mockups | removed on purpose by the task |
+| Level 40 can end fast | explosive chains clear large areas; kept because chains are the point of the level |
