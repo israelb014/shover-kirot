@@ -1,0 +1,6 @@
+{
+  "appId": "com.ibfix.shoverkirot",
+  "appName": "שובר קירות",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#140e09", "allowMixedContent": false }
+}

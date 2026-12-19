@@ -1,0 +1,118 @@
+[
+ {
+  "name": "קרח ראשון",
+  "rows": [
+   "HHHHHHH",
+   "1111111",
+   "2H2X2H2",
+   "3333333",
+   "HHHHHHH"
+  ]
+ },
+ {
+  "name": "מגן קפוא",
+  "rows": [
+   ".MHHHM.",
+   "MH1X1HM",
+   "H22222H",
+   "H3XMX3H",
+   "HHHHHHH"
+  ]
+ },
+ {
+  "name": "פתית שלג",
+  "rows": [
+   "H..X..H",
+   ".H.H.H.",
+   "..HXH..",
+   "XHXMXHX",
+   "..HXH..",
+   ".H.H.H.",
+   "H..X..H"
+  ]
+ },
+ {
+  "name": "סופה",
+  "rows": [
+   "MMMHMMM",
+   "HHHHHHH",
+   "1X1X1X1",
+   "HHMHMHH",
+   "2222222",
+   "HXHHHXH"
+  ]
+ },
+ {
+  "name": "טירת קרח",
+  "rows": [
+   "H.H.H.H",
+   "HHHHHHH",
+   "HMH1HMH",
+   "HH1X1HH",
+   "HMH1HMH",
+   "HHHHHHH",
+   "3333333"
+  ]
+ },
+ {
+  "name": "קרחונים",
+  "rows": [
+   "HHHHHHH",
+   "HHMHMHH",
+   "HXHHHXH",
+   "HHMHMHH",
+   "HXHHHXH",
+   "4H4H4H4"
+  ]
+ },
+ {
+  "name": "מבוך כפור",
+  "rows": [
+   "XHHHHHX",
+   "HMXHXMH",
+   "HHMHMHH",
+   "XHHMHHX",
+   "HHMHMHH",
+   "HMXHXMH",
+   "XHHHHHX"
+  ]
+ },
+ {
+  "name": "סדקים",
+  "rows": [
+   "HHHHHHH",
+   "MMM.MMM",
+   "HXHHHXH",
+   "HHH.HHH",
+   "MM.H.MM",
+   "H2H2H2H",
+   "2222222"
+  ]
+ },
+ {
+  "name": "הזוהר",
+  "rows": [
+   "XHHHHHX",
+   "HHMHMHH",
+   "HMHXHMH",
+   "MHX.XHM",
+   "HMHXHMH",
+   "HHMHMHH",
+   "XHHMHHX",
+   "4444444"
+  ]
+ },
+ {
+  "name": "המוצב האחרון",
+  "rows": [
+   "MXHHHXM",
+   "HHMHMHH",
+   "HXHXHXH",
+   "MHHMHHM",
+   "H3X3X3H",
+   "HHHHHHH",
+   "MH.X.HM",
+   "4444444"
+  ]
+ }
+]

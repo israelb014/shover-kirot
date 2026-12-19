@@ -1,0 +1,113 @@
+[
+ {
+  "name": "פס ייצור",
+  "rows": [
+   "HHHHHHH",
+   "1111111",
+   "2X2M2X2",
+   "3333333",
+   "HHHHHHH"
+  ]
+ },
+ {
+  "name": "הכבשן",
+  "rows": [
+   "HHHMHHH",
+   "HHXMXHH",
+   "HH.M.HH",
+   "HX...XH",
+   "H.....H"
+  ]
+ },
+ {
+  "name": "גלגלי שיניים",
+  "rows": [
+   "1HHMHH1",
+   "H1X1X1H",
+   "MH1M1HM",
+   "H1X1X1H",
+   "1HHMHH1",
+   "2222222"
+  ]
+ },
+ {
+  "name": "מסוע",
+  "rows": [
+   "MMMMMM.",
+   "1111111",
+   ".MMMMMM",
+   "2222222",
+   "MMMMMM.",
+   "3X3X3X3"
+  ]
+ },
+ {
+  "name": "כור היתוך",
+  "rows": [
+   "HHHHHHH",
+   "HXXXXXH",
+   "H33333H",
+   "H3MMM3H",
+   "H33333H",
+   "HHHHHHH"
+  ]
+ },
+ {
+  "name": "ארובות",
+  "rows": [
+   "M.M.M.M",
+   "H.H.H.H",
+   "HXHXHXH",
+   "1111111",
+   "HHHHHHH",
+   "2222222"
+  ]
+ },
+ {
+  "name": "לחץ גבוה",
+  "rows": [
+   "XHHHHHX",
+   "HM1M1MH",
+   "H1X1X1H",
+   "HM1M1MH",
+   "XHHHHHX",
+   "4444444"
+  ]
+ },
+ {
+  "name": "שעון חול",
+  "rows": [
+   "HHHHHHH",
+   ".H1X1H.",
+   "..HXH..",
+   "...M...",
+   "..HXH..",
+   ".H1X1H.",
+   "HHHHHHH"
+  ]
+ },
+ {
+  "name": "מכבש",
+  "rows": [
+   "MHMHMHM",
+   "H2H2H2H",
+   "2X2X2X2",
+   "HMHMHMH",
+   "3333333",
+   "H3H3H3H",
+   "4X4X4X4"
+  ]
+ },
+ {
+  "name": "לב המפעל",
+  "rows": [
+   "MMHHHMM",
+   "MHXHXHM",
+   "HH222HH",
+   "HXMMMXH",
+   "H33333H",
+   "HH.X.HH",
+   "4H4H4H4"
+  ]
+ }
+]
