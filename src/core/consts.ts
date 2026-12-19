@@ -7,18 +7,20 @@ export const COLS = 7;
 export const MAX_ROWS = 8;
 export const CELL_W = 151;
 export const CELL_H = 76;
-export const BRICK_W = 147;
-export const BRICK_H = 72;
+export const BRICK_W = 149; // collision box
+export const BRICK_H = 74;
+export const BRICK_ART_W = 160; // drawn a little larger: the art has transparent margins
+export const BRICK_ART_H = 84;
 export const PLAY_W = COLS * CELL_W; // 1057
 export const PLAY_L = Math.round((W - PLAY_W) / 2); // 432
 export const PLAY_R = PLAY_L + PLAY_W; // 1489
-export const PLAY_T = 150; // ceiling (under the HUD)
+export const PLAY_T = 142; // ceiling (under the HUD)
 export const GRID_T = 205; // top of the first brick row
 export const PADDLE_Y = 950; // paddle centre
 export const DEATH_Y = H + 40;
 
-export const BALL_R = 22;
-export const PADDLE_W = 240; // normal paddle collision width
+export const BALL_R = 26;
+export const PADDLE_W = 280; // normal paddle collision width
 export const PADDLE_H = 34; // collision thickness (top surface matters)
 
 export const LIVES = 3;

@@ -5,11 +5,19 @@ import { W, H, PLAY_L, PLAY_R, type WorldId } from '../core/consts';
 import { fx } from './quality';
 import { ATLAS } from '../ui/kit';
 
-export function backdrop(scene: Phaser.Scene, world: WorldId, o: { darken?: number; zoom?: boolean; depth?: number } = {}) {
+export const PILLAR_L = PLAY_L - 34;
+export const PILLAR_R = PLAY_R + 34;
+
+export function backdrop(scene: Phaser.Scene, world: WorldId, o: { darken?: number; zoom?: boolean; depth?: number; pillars?: boolean } = {}) {
   const img = scene.add.image(W / 2, H / 2, `bg_${world}`);
   const cover = Math.max(W / img.width, H / img.height);
   img.setScale(cover * 1.02).setDepth(o.depth ?? -100);
-  if (o.zoom !== false) {
+  if (world === 'snow' && o.zoom !== false && (o as any).pillars) {
+    // the snow painting has two vertical seams (x=330 and x=1010 of 1344): scale it so they sit under the ice pillars
+    const s = (PILLAR_R - PILLAR_L) / (1010 - 330);
+    img.setScale(s).setX(PILLAR_L + (672 - 330) * s);
+    scene.tweens.add({ targets: img, scale: s * 1.025, y: H / 2 - 12, duration: 24000, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+  } else if (o.zoom !== false) {
     // slow, subtle Ken Burns: zoom in ~7% and drift a little, then back
     scene.tweens.add({ targets: img, scale: cover * 1.09, x: W / 2 + 18, y: H / 2 - 10, duration: 24000, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
@@ -111,12 +119,12 @@ export function ambient(scene: Phaser.Scene, world: WorldId, depthBack = -90, de
  *  and covering the old seam in the snow background, like mockup 06. */
 export function icePillars(scene: Phaser.Scene, depth = -80) {
   const out: Phaser.GameObjects.GameObject[] = [];
-  for (const x of [PLAY_L - 14, PLAY_R + 14]) {
+  for (const x of [PILLAR_L, PILLAR_R]) {
     const glow = scene.add.image(x, H * 0.55, 'fx_strip').setTint(0x9fe6ff).setBlendMode(Phaser.BlendModes.ADD)
-      .setDisplaySize(150, H * 1.05).setAlpha(0.35).setDepth(depth);
+      .setDisplaySize(170, H * 1.05).setAlpha(0.35).setDepth(depth);
     scene.tweens.add({ targets: glow, alpha: 0.6, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     // the pillar: the clear ice brick, nine-sliced and turned upright
-    const p = scene.add.nineslice(x, H * 0.56, ATLAS, 'snow_normal_3', H * 1.0, 92, 40, 40, 30, 30).setRotation(Math.PI / 2).setAlpha(0.78).setDepth(depth + 1);
+    const p = scene.add.nineslice(x, H * 0.56, ATLAS, 'snow_normal_3', H * 1.0, 84, 40, 40, 30, 30).setRotation(Math.PI / 2).setAlpha(0.78).setDepth(depth + 1);
     const shine = scene.add.image(x, H * 0.2, 'fx_strip').setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(40, 260).setAlpha(0.0).setDepth(depth + 2);
     scene.tweens.add({ targets: shine, y: H * 0.95, alpha: { from: 0.0, to: 0.55 }, duration: 2600, repeat: -1, repeatDelay: 2200, ease: 'Sine.inOut', yoyo: false, delay: x > W / 2 ? 1400 : 0 });
     out.push(glow, p, shine);

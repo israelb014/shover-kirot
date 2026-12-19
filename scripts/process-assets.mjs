@@ -100,7 +100,7 @@ for (let i = 0; i < pages.length; i++) {
   console.log(`atlas${i}: ${p.items.length} sprites, ${MAX}x${H}`);
 }
 // logo separately (big) + backgrounds
-copyFileSync(join(A, 'ui/logo.png'), join(OUT, 'logo.png'));
+{ const m = await sharp(join(A, 'ui/logo.png')).metadata(); await sharp(await defringe(join(A, 'ui/logo.png')), { raw: { width: m.width, height: m.height, channels: 4 } }).png({ compressionLevel: 9 }).toFile(join(OUT, 'logo.png')); }
 for (const d of ['sfx', 'music']) { mkdirSync(join(OUT, d), { recursive: true }); for (const f of readdirSync(join(A, 'audio', d))) copyFileSync(join(A, 'audio', d, f), join(OUT, d, f)); }
 for (const w of WORLDS) await sharp(join(A, 'backgrounds', `${w}.jpg`)).jpeg({ quality: 88, mozjpeg: true }).toFile(join(OUT, `bg_${w}.jpg`));
 writeFileSync(join(OUT, 'pages.json'), JSON.stringify({ pages: pages.length }));

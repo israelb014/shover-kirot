@@ -27,7 +27,7 @@ export function txt(scene: Phaser.Scene, x: number, y: number, s: string, size: 
   const t = scene.add.text(x, y, s, {
     fontFamily: FONT, fontSize: `${size}px`, fontStyle: String(o.weight ?? 900), color: o.color ?? '#ffffff',
     stroke: o.stroke ?? '#000000', strokeThickness: o.stroke ? (o.strokeW ?? Math.max(2, size / 9)) : 0,
-    align: o.align ?? 'center', rtl: true, wordWrap: o.wrap ? { width: o.wrap } : undefined,
+    align: o.align ?? 'center', rtl: /[\u0590-\u05FF]/.test(s), wordWrap: o.wrap ? { width: o.wrap } : undefined,
     padding: { x: 4, y: 6 },
   });
   t.setOrigin(0.5);
@@ -97,9 +97,9 @@ export class Button extends Phaser.GameObjects.Container {
       if (!o.label) this.icon.x = 0;
     }
     if (o.arrow) {
-      const a = txt(scene, 0, -2, '◀', fs * 0.6, { color, shadow: false });
+      const a = txt(scene, 0, -2, '▶', fs * 0.62, { color, shadow: false });
       const tw = this.label.width - 8;
-      a.x = -tw / 2 - 30; this.label.x += 14; a.x += 14;
+      this.label.x += 22; a.x = this.label.x - tw / 2 - 34;
       this.add(a);
     }
     this.setSize(this.bw, this.bh);

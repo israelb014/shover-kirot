@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import {
-  W, H, PLAY_L, PLAY_R, PLAY_T, GRID_T, CELL_W, CELL_H, BRICK_W, BRICK_H, PADDLE_Y, DEATH_Y, BALL_R, PADDLE_W,
+  W, H, PLAY_L, PLAY_R, PLAY_T, GRID_T, CELL_W, CELL_H, BRICK_W, BRICK_H, BRICK_ART_W, BRICK_ART_H, PADDLE_Y, DEATH_Y, BALL_R, PADDLE_W,
   LIVES, WORLDS, WORLD_IDS, levelLabel, type WorldId, type WorldDef,
 } from '../core/consts';
 import { parseLevel, hitBrick, remainingBreakable, totalBreakable, type Brick, type LevelDef, type HitResult } from '../logic/bricks';
@@ -112,7 +112,7 @@ export class GameScene extends Phaser.Scene {
 
   create() {
     this.cameras.main.fadeIn(380, 8, 6, 4);
-    backdrop(this, this.wid, { darken: 1 });
+    backdrop(this, this.wid, { darken: 1, pillars: this.wid === 'snow' });
     ambient(this, this.wid, -90, 60);
     if (this.wid === 'snow') icePillars(this, -85);
     music(this, this.wid);
@@ -170,10 +170,10 @@ export class GameScene extends Phaser.Scene {
         this.tweens.add({ targets: g, alpha: 0.85, duration: 600 + b.col * 40, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
         this.brickGlow.set(b.id, g);
       }
-      const img = this.add.image(x, y, ATLAS, `${this.wid}_${b.kind}`).setDisplaySize(BRICK_W, BRICK_H).setDepth(10);
+      const img = this.add.image(x, y, ATLAS, `${this.wid}_${b.kind}`).setDisplaySize(BRICK_ART_W, BRICK_ART_H).setDepth(10);
       if (b.kind === 'explosive' && fx.bloom) img.postFX.addBloom(0xffffff, 1, 1, 1.1, 1.15, 3);
       // shadow under each brick for depth
-      const sh = this.add.image(x + 6, y + 9, ATLAS, `${this.wid}_${b.kind}`).setDisplaySize(BRICK_W, BRICK_H).setTintFill(0x000000).setAlpha(0.35).setDepth(8);
+      const sh = this.add.image(x + 6, y + 9, ATLAS, `${this.wid}_${b.kind}`).setDisplaySize(BRICK_ART_W, BRICK_ART_H).setTintFill(0x000000).setAlpha(0.35).setDepth(8);
       (img as any).shadow = sh;
       this.brickImg.set(b.id, img);
       // drop-in
@@ -217,7 +217,7 @@ export class GameScene extends Phaser.Scene {
     const c = this.add.container(0, 0).setDepth(100);
     this.hud = c;
     const y = 70;
-    const barL = 340, barR = 1590;
+    const barL = 340, barR = 1620;
     const bar = slice(this, (barL + barR) / 2, y, 'button_small', barR - barL, 112, d.hudTint).setAlpha(d.hudAlpha);
     c.add(bar);
     const seg = (x: number, w: number) => {
@@ -228,22 +228,21 @@ export class GameScene extends Phaser.Scene {
     };
     const tc = { color: d.hudText, stroke: d.hudStroke, strokeW: 3, shadow: false } as const;
     // RTL: ring + level on the right, then score, lives, pause on the left
-    seg(1340, 290); div(1180);
-    this.hudLevel = txt(this, 1330, y - 1, `שלב ${levelLabel(this.levelIdx)}`, 42, tc);
+    seg(1330, 290); div(1180);
+    this.hudLevel = txt(this, 1320, y - 1, `שלב ${levelLabel(this.levelIdx)}`, 42, tc);
     seg(985, 400); div(785);
     this.hudScore = txt(this, 985, y - 1, 'ניקוד: 0', 42, { ...tc, color: d.scoreColor });
     seg(630, 290); div(475);
-    const livesLabel = txt(this, 700, y - 1, 'חיים:', 38, tc);
+    const livesLabel = txt(this, 722, y - 1, 'חיים:', 38, tc);
     this.heartRow = this.add.container(600, y);
     seg(410, 104);
     const pauseBtn = this.add.image(410, y, ATLAS, 'icon_pause').setScale(54 / 97).setInteractive({ useHandCursor: true });
     pauseBtn.on('pointerdown', (_p: unknown, _x: unknown, _y: unknown, e: Phaser.Types.Input.EventData) => { e.stopPropagation(); this.pause(); });
-    this.hudRing = new Ring(this, 1555, y, 46, d.accent, d.ringTrack, 11, d.id === 'desert' ? '#3a2a1a' : '#ffffff', 26, d.id === 'desert' ? 0xfff4e2 : 0x000000);
+    this.hudRing = new Ring(this, 1548, y, 44, d.accent, d.ringTrack, 11, d.id === 'desert' ? '#3a2a1a' : '#ffffff', 26, d.id === 'desert' ? 0xfff4e2 : 0x000000);
     if (d.id === 'desert') this.hudRing.disc = 0xfff8ec;
     this.hudRing.draw();
     // stone collar behind the ring
-    const collar = this.add.image(1555, y, 'fx_glow').setTint(0x000000).setAlpha(0.35).setScale(1.25);
-    c.add([this.hudLevel, this.hudScore, livesLabel, this.heartRow, pauseBtn, collar, this.hudRing]);
+    c.add([this.hudLevel, this.hudScore, livesLabel, this.heartRow, pauseBtn, this.hudRing]);
     this.renderHearts();
     this.updateHud();
     // HUD slides down
@@ -257,11 +256,13 @@ export class GameScene extends Phaser.Scene {
     const n = this.lives;
     for (let i = 0; i < n; i++) {
       const h = this.add.image(0, 0, ATLAS, 'icon_heart').setScale(44 / 130);
-      h.x = 40 - i * 46 - (n > 3 ? 0 : 0);
+      h.x = -i * 46;
       this.heartRow.add(h);
       this.hearts.push(h);
     }
-    this.heartRow.x = 610 + Math.max(0, n - 3) * 8;
+    this.heartRow.x = 648 + Math.max(0, n - 3) * 10;
+    if (n > 3) this.heartRow.setScale(3 / n + 0.12);
+    else this.heartRow.setScale(1);
   }
 
   updateHud() {
@@ -542,8 +543,8 @@ export class GameScene extends Phaser.Scene {
     }
     if (res.cracked) {
       const img = this.brickImg.get(res.cracked.id)!;
-      img.setFrame(`${this.wid}_hard_cracked`).setDisplaySize(BRICK_W, BRICK_H);
-      ((img as any).shadow as Phaser.GameObjects.Image).setFrame(`${this.wid}_hard_cracked`).setDisplaySize(BRICK_W, BRICK_H);
+      img.setFrame(`${this.wid}_hard_cracked`).setDisplaySize(BRICK_ART_W, BRICK_ART_H);
+      ((img as any).shadow as Phaser.GameObjects.Image).setFrame(`${this.wid}_hard_cracked`).setDisplaySize(BRICK_ART_W, BRICK_ART_H);
       this.flashBrick(img);
       this.tweens.add({ targets: img, x: img.x + 4, duration: 40, yoyo: true, repeat: 2 });
       this.dust.explode(Math.round(6 * fx.particles) + 1, img.x, img.y);
@@ -607,9 +608,9 @@ export class GameScene extends Phaser.Scene {
       if (i < skip && i % 2 === 0) return;
       const fimg = this.fragPool.pop() ?? this.add.image(0, 0, ATLAS, `${key}#${i}`);
       fimg.setFrame(`${key}#${i}`).setVisible(true).setAlpha(1).setDepth(24);
-      const fw = (x1 - x0) * BRICK_W, fh = (y1 - y0) * BRICK_H;
+      const fw = (x1 - x0) * BRICK_ART_W, fh = (y1 - y0) * BRICK_ART_H;
       fimg.setDisplaySize(fw, fh);
-      const px = cx - BRICK_W / 2 + (x0 + x1) / 2 * BRICK_W, py = cy - BRICK_H / 2 + (y0 + y1) / 2 * BRICK_H;
+      const px = cx - BRICK_ART_W / 2 + (x0 + x1) / 2 * BRICK_ART_W, py = cy - BRICK_ART_H / 2 + (y0 + y1) / 2 * BRICK_ART_H;
       fimg.setPosition(px, py).setRotation(0);
       const ox = px - cx, oy = py - cy;
       this.frags.push({
@@ -793,6 +794,7 @@ export class GameScene extends Phaser.Scene {
     this.updatePaddleLook();
     if (this.lives <= 0) {
       this.phase = 'lost';
+      this.hidePlayfield(500);
       this.time.delayedCall(900, () => {
         this.scene.launch('GameOver', { level: this.levelIdx, score: this.score, left: remainingBreakable(this.bricks), progress: this.hudRing.value });
         this.scene.pause();
@@ -807,6 +809,7 @@ export class GameScene extends Phaser.Scene {
     if (this.phase !== 'play') return;
     this.phase = 'won';
     for (const b of this.balls) { b.trail.stop(); }
+    this.hidePlayfield(250);
     for (const bm of this.beams) bm.img.destroy();
     this.beams = [];
     // slow-motion moment on the last brick
@@ -831,6 +834,15 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
+  /** Before an overlay: fade the HUD, paddle, balls and power timers (the mockups show only the world). */
+  hidePlayfield(ms: number) {
+    this.tweens.add({
+      targets: [this.hud, this.paddle, this.paddleGlow, (this as any).pShadow, ...this.balls.map((b) => b.img), ...[...this.timerIcons.values()].map((t) => t.c), ...this.capsules.flatMap((c) => [c.img, c.glow])],
+      alpha: 0, duration: ms,
+    });
+    for (const b of this.balls) b.trail.stop();
+  }
+
   // ---------- bot (tests + ?bot) ----------
   botThink() {
     const pw = this.paddleW();
@@ -853,10 +865,18 @@ export class GameScene extends Phaser.Scene {
       const alive = this.bricks.filter((b) => b.alive && b.kind !== 'metal_unbreakable');
       let off = 0;
       if (alive.length) {
-        const tgt = alive[(this.paddleHits * 7) % alive.length];
-        const r = this.rects[tgt.id];
-        const ang = Math.atan2(r.x + r.w / 2 - x, PADDLE_Y - (r.y + r.h));
-        off = Phaser.Math.Clamp(ang / ((MAX_BOUNCE_DEG * Math.PI) / 180), -0.75, 0.75);
+        if ((this as any).botHit !== this.paddleHits) {
+          // new plan once per paddle touch: aim at a brick, or try a random angle when nothing broke for a while
+          (this as any).botHit = this.paddleHits;
+          if (this.idleT > 4 || this.rnd() < 0.25) (this as any).botOff = (this.rnd() * 2 - 1) * 0.85;
+          else {
+            const tgt = alive[Math.floor(this.rnd() * alive.length)];
+            const r = this.rects[tgt.id];
+            const ang = Math.atan2(r.x + r.w / 2 - x, PADDLE_Y - (r.y + r.h));
+            (this as any).botOff = Phaser.Math.Clamp(ang / ((MAX_BOUNCE_DEG * Math.PI) / 180), -0.75, 0.75);
+          }
+        }
+        off = (this as any).botOff ?? 0;
       }
       target = x - off * pw / 2;
     } else {

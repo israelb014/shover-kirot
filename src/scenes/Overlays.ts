@@ -43,10 +43,10 @@ export class PauseScene extends Phaser.Scene {
     // little progress ring at the top like the mockup
     const ring = new Ring(this, W / 2, 48, 30, 0xf2b33c, 0x3a3326, 6, '#ffffff', 18);
     ring.set(d.progress);
-    c.add(slice(this, 0, 0, 'card_frame', 640, 900));
-    const title = txt(this, 30, -352, 'המשחק מושהה', 52, { color: '#f6ead2', stroke: '#1d1813', strokeW: 4 });
-    const icon = this.add.image(0, -352, ATLAS, 'icon_pause').setScale(76 / 97).setAlpha(0.55);
-    icon.x = title.x - title.width / 2 + 120;
+    c.add(slice(this, 0, 20, 'card_frame', 660, 960));
+    const title = txt(this, 34, -352, 'המשחק מושהה', 52, { color: '#f6ead2', stroke: '#1d1813', strokeW: 4 });
+    const icon = this.add.image(0, -352, ATLAS, 'icon_pause').setScale(56 / 97);
+    icon.x = title.x - title.width / 2 - 24;
     const line = this.add.rectangle(0, -295, 440, 2, 0xc8a46a, 0.6);
     const wd = Math.floor(d.level / 10);
     const sub = txt(this, 0, -222, `עולם ${wd + 1} • שלב ${levelLabel(d.level)}`, 34, { color: '#d9cdb8', weight: 700 });
@@ -121,8 +121,14 @@ export class CompleteScene extends Phaser.Scene {
     const last = d.level >= TOTAL_LEVELS - 1;
     const next = new Button(this, 205, 210, { label: last ? 'סיום' : 'המשך', size: 'large', w: 330, h: 108, font: 48, arrow: true, glow: 0xffc24a,
       onClick: () => leave(this, last ? 'WorldSelect' : 'Game', last ? undefined : { level: d.level + 1 }) });
-    const menu = new Button(this, -55, 210, { label: 'תפריט', w: 150, h: 108, font: 26, icon: 'icon_home', iconScale: 1.0, tint: 0xfff1dc, onClick: () => leave(this, 'Menu') });
-    const again = new Button(this, -255, 210, { label: 'שוב', w: 190, h: 108, font: 28, icon: 'icon_retry', iconScale: 1.0, tint: 0xfff1dc, onClick: () => leave(this, 'Game', { level: d.level }) });
+    const menu = new Button(this, -70, 210, { label: 'תפריט', w: 170, h: 108, font: 26, tint: 0xfff1dc, onClick: () => leave(this, 'Menu') });
+    const again = new Button(this, -270, 210, { label: 'התחל מחדש', w: 200, h: 108, font: 24, tint: 0xfff1dc, onClick: () => leave(this, 'Game', { level: d.level }) });
+    // icons above the labels, like the mockup
+    for (const [b, ic] of [[menu, 'icon_home'], [again, 'icon_retry']] as [Button, string][]) {
+      b.label.y = 16; b.label.setFontSize(23);
+      const im = this.add.image(0, -20, ATLAS, ic).setScale(38 / 110).setTint(0x4a3a28);
+      b.add(im);
+    }
     c.add([next, menu, again]);
     popIn(this, c, 0.7);
 
@@ -177,7 +183,7 @@ export class GameOverScene extends Phaser.Scene {
     if (d.preview) d = { level: 13, score: 11230, left: 14, progress: 0.72 };
     dim(this, 0.6);
     const c = this.add.container(W / 2, H / 2 + 10);
-    c.add(slice(this, 0, 0, 'card_frame', 700, 880, 0xb9b4ae));
+    c.add(slice(this, 0, 20, 'card_frame', 720, 960, 0xb9b4ae));
     const title = txt(this, 0, -360, 'המשחק נגמר', 66, { color: '#ff5a3c', stroke: '#2a0a04', strokeW: 6 });
     if (fx.bloom) title.postFX.addGlow(0xff3a1a, 4, 0, false, 0.1, 10);
     c.add(title);
@@ -207,9 +213,9 @@ export class GameOverScene extends Phaser.Scene {
     c.add(txt(this, cols[1] - 10, 48, String(d.left), 46, { color: '#ffffff' }));
     c.add(txt(this, cols[2] - 20, 48, fmt(d.score), 46, { color: '#ffffff' }));
     c.add(txt(this, cols[3], 48, String(d.level + 1), 46, { color: '#ffffff' }));
-    const retry = new Button(this, 0, 185, { label: 'נסה שוב', size: 'large', w: 440, h: 100, font: 42, icon: 'icon_retry', iconScale: 0.85, tint: 0xff9c84, color: '#3a0e04', stroke: '#ffd9c8', glow: 0xff5a3a, onClick: () => leave(this, 'Game', { level: d.level }) });
-    const menu = new Button(this, 0, 290, { label: 'תפריט ראשי', w: 420, h: 84, font: 34, icon: 'icon_home', iconScale: 0.85, onClick: () => leave(this, 'Menu') });
-    const sel = new Button(this, 0, 380, { label: 'בחירת שלב', w: 420, h: 84, font: 34, icon: 'icon_star_empty', iconScale: 0.85, onClick: () => leave(this, 'WorldSelect') });
+    const retry = new Button(this, 0, 175, { label: 'נסה שוב', size: 'large', w: 440, h: 100, font: 42, icon: 'icon_retry', iconScale: 0.85, tint: 0xff9c84, color: '#3a0e04', stroke: '#ffd9c8', glow: 0xff5a3a, onClick: () => leave(this, 'Game', { level: d.level }) });
+    const menu = new Button(this, 0, 272, { label: 'תפריט ראשי', w: 420, h: 80, font: 34, icon: 'icon_home', iconScale: 0.85, onClick: () => leave(this, 'Menu') });
+    const sel = new Button(this, 0, 360, { label: 'בחירת שלב', w: 420, h: 80, font: 34, icon: 'icon_star_empty', iconScale: 0.85, onClick: () => leave(this, 'WorldSelect') });
     c.add([retry, menu, sel]);
     popIn(this, c);
     // embers

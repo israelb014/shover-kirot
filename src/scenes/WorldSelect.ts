@@ -36,8 +36,7 @@ export class WorldSelectScene extends Phaser.Scene {
       this.tweens.add({ targets: img, y: H / 2 - 18, duration: 9000 + wi * 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const open = isWorldUnlocked(wi);
       // readability: darken bottom and top a little
-      this.add.image(cx, H / 2, 'fx_edge').setDisplaySize(PANEL_W * 1.6, H * 1.1).setAlpha(0.9);
-      if (!open) this.add.rectangle(cx, H / 2, PANEL_W, H, 0x0a0a12, 0.55);
+      if (!open) this.add.rectangle(cx, H / 2, PANEL_W, H, 0x0a0a12, 0.5);
       // soft dark seam between panels
       if (wi > 0) this.add.image(PANEL_W * wi, H / 2, 'fx_strip').setTint(0x000000).setDisplaySize(70, H).setAlpha(0.85);
 
@@ -48,8 +47,7 @@ export class WorldSelectScene extends Phaser.Scene {
       txt(this, cx - 10, 292, `${got}/30`, 26, { color: '#fff3d6', stroke: '#1a1208', strokeW: 4, weight: 700 });
       st.x = cx + 62;
       if (!open) {
-        txt(this, cx, 640, 'נעול', 54, { color: '#e8e2d8', stroke: '#111', strokeW: 6 });
-        txt(this, cx, 700, `השלימו את ${WORLDS[WORLD_IDS[wi - 1]].name}`, 26, { color: '#d9d2c6', stroke: '#111', strokeW: 4, weight: 700 });
+        txt(this, cx, 1030, `נעול · השלימו את ${WORLDS[WORLD_IDS[wi - 1]].name}`, 26, { color: '#e8e2d8', stroke: '#111', strokeW: 5, weight: 700 }).setDepth(5);
       }
 
       // path dots
@@ -69,7 +67,7 @@ export class WorldSelectScene extends Phaser.Scene {
         const done = save.done[idx];
         const current = unlocked && !done;
         const b = new Button(this, cx + px, py, {
-          label: String(idx + 1), w: 96, h: 76, font: 36,
+          label: String(idx + 1), w: 112, h: 82, font: 36,
           tint: !unlocked ? 0x5a5650 : done ? 0xfff2da : 0xffd27a,
           color: unlocked ? '#2b1d0e' : '#4a4640', stroke: unlocked ? '#fff3dc' : '#8a857c',
           onClick: () => {

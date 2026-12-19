@@ -74,7 +74,7 @@ export function accuracy(s: LevelStats): number {
 
 export function timeBonus(s: LevelStats): number {
   const left = parTime(s.breakable) - s.time;
-  return Math.max(0, Math.round((left * 60) / 10) * 10);
+  return Math.max(0, Math.round((left * 20) / 10) * 10);
 }
 
 /** 3 stars: no lives lost and inside par time. Each lost life or a slow finish costs a star (min 1). */

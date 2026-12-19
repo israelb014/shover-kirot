@@ -32,7 +32,7 @@ export class SettingsScene extends Phaser.Scene {
     }
     const c = this.add.container(W / 2, H / 2);
     // panel: the light stone of the button art, nine-sliced large, with a darker header
-    c.add(slice(this, 0, 10, 'button_small', 1080, 920, 0xfff3e2));
+    c.add(slice(this, 0, -10, 'button_small', 1080, 840, 0xfff3e2));
     c.add(slice(this, 0, -370, 'button_small', 1040, 130, 0x9c8d78, 1));
     const gear = this.add.image(0, -372, ATLAS, 'icon_settings').setScale(62 / 114);
     const title = txt(this, 30, -372, 'הגדרות', 58, { color: '#fff4dc', stroke: '#3a2a14', strokeW: 5 });
@@ -97,7 +97,7 @@ export class SettingsScene extends Phaser.Scene {
     const qs: [Quality, string][] = [['auto', 'אוטומטי'], ['high', 'גבוהה'], ['medium', 'בינונית'], ['low', 'נמוכה']];
     const segs: Button[] = [];
     qs.forEach(([q, label], i) => {
-      const b = new Button(this, 90 - i * 168, 91, { label, w: 160, h: 66, font: 27, tint: 0xd8d0c4, color: TEXT, stroke: '#fff6e8', onClick: () => { settings.quality = q; applyQuality(); paint(); } });
+      const b = new Button(this, 100 - i * 172, 91, { label, w: 166, h: 76, font: 24, tint: 0xd8d0c4, color: TEXT, stroke: '#fff6e8', onClick: () => { settings.quality = q; applyQuality(); paint(); } });
       c.add(b);
       segs.push(b);
       items.push(b);
@@ -109,9 +109,9 @@ export class SettingsScene extends Phaser.Scene {
     });
     paint();
 
-    c.add(txt(this, 0, 196, `גרסה ${VERSION}`, 26, { color: '#6a5a46', shadow: false, weight: 700 }));
-    const ok = new Button(this, -330, 330, { label: 'אישור', size: 'large', w: 300, h: 100, font: 44, tint: 0xa6e08e, color: '#ffffff', stroke: '#2a5a1a', onClick: () => this.close(true) });
-    const back = new Button(this, 350, 330, { label: 'חזור', w: 230, h: 90, font: 36, onClick: () => this.close(false) });
+    c.add(txt(this, 0, 180, `גרסה ${VERSION}`, 26, { color: '#6a5a46', shadow: false, weight: 700 }));
+    const ok = new Button(this, -330, 290, { label: 'אישור', size: 'large', w: 300, h: 100, font: 44, tint: 0xa6e08e, color: '#ffffff', stroke: '#2a5a1a', onClick: () => this.close(true) });
+    const back = new Button(this, 350, 290, { label: 'חזור', w: 230, h: 90, font: 36, onClick: () => this.close(false) });
     c.add([ok, back]);
     items.push(ok, back);
     c.setScale(0.9).setAlpha(0);

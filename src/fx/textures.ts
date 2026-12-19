@@ -67,14 +67,17 @@ export function makeFxTextures(scene: Phaser.Scene) {
     c.fillStyle = g; c.fillRect(0, 0, 32, 128);
   });
   // aurora band
+  // aurora curtain: soft vertical rays along a gentle wave, faded on every side
   canvas(scene, 'fx_aurora', 512, 256, (c) => {
-    const g = c.createLinearGradient(0, 0, 0, 256);
-    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.45, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    c.fillStyle = g;
-    c.beginPath(); c.moveTo(0, 120);
-    for (let x = 0; x <= 512; x += 16) c.lineTo(x, 110 + Math.sin(x / 60) * 40);
-    for (let x = 512; x >= 0; x -= 16) c.lineTo(x, 170 + Math.sin(x / 60 + 1) * 40);
-    c.closePath(); c.fill();
+    for (let x = 0; x < 512; x += 2) {
+      const edge = Math.sin((x / 512) * Math.PI); // fade left/right
+      const ray = 0.55 + 0.45 * Math.sin(x / 9) * Math.sin(x / 23 + 1);
+      const top = 70 + Math.sin(x / 70) * 34;
+      const g = c.createLinearGradient(0, top, 0, top + 150);
+      const a = 0.5 * edge * edge * ray;
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.3, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = g; c.fillRect(x, top, 2, 150);
+    }
   });
   // ice pillar glow strip (vertical light, used around the ice-brick pillars)
   canvas(scene, 'fx_strip', 64, 256, (c) => {

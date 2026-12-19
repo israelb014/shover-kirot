@@ -38,7 +38,11 @@ export class BootScene extends Phaser.Scene {
         tex.add(`${name}#${i}`, f.sourceIndex, x, y, Math.max(2, Math.round((x1 - x0) * f.width)), Math.max(2, Math.round((y1 - y0) * f.height)));
       });
     }
-    if (debug.unlock) { save.done = save.done.map((_, i) => i < 39 || save.done[i]); persist(); }
+    if (debug.unlock) {
+      const n = parseInt(new URLSearchParams(location.search).get('unlock') || '', 10) || 39;
+      for (let i = 0; i < n; i++) { save.done[i] = true; save.stars[i] = Math.max(save.stars[i], [3, 3, 2, 3, 1, 3, 2][i % 7]); }
+      persist();
+    }
     const boot = document.getElementById('boot');
     if (boot) { boot.style.opacity = '0'; setTimeout(() => boot.remove(), 450); }
     // wait for the embedded Rubik font so the first texts render with it
